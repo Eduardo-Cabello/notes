@@ -1,0 +1,186 @@
+Top 20 XPath & CSS Selector Interview Questions (with Real-Time Examples)
+XPath and CSS Selectors are crucial tools in web automation, and questions about them often appear in QA and automation testing interviews. Understanding these concepts—not just theoretically, but also with practical examples—can help you stand out.
+
+Below are 20 frequently asked XPath and CSS Selector interview questions, complete with answers and real-time code examples to help you prepare with confidence.
+
+1. What is XPath?
+
+Answer: XPath (XML Path Language) is used to navigate and locate elements in XML/HTML documents using path expressions.
+
+Example:
+
+xpath
+CopyEdit//input[@id='username']
+2. What are the different types of XPath?
+
+Answer:
+
+Absolute XPath: Starts from the root node /html/body/div[1]/input
+
+Relative XPath: Begins from any node //input[@name='email']
+
+3. What is the difference between // and / in XPath?
+
+Answer:
+
+/ – Selects from the root node
+
+// – Selects nodes in the document from the current node, regardless of location
+
+Example:
+
+xpath
+CopyEdit/html/body/div    → absolute
+//div             → relative
+4. What is CSS Selector?
+
+Answer: A CSS Selector selects HTML elements using style rules, IDs, classes, attributes, etc.
+
+Example:
+
+css
+CopyEditinput#username
+div.form-group > input[type='text']
+5. How do you select an element by ID in both XPath and CSS?
+
+Answer:
+
+XPath: //*[@id='submit']
+
+CSS: #submit
+
+6. How to locate elements using class name?
+
+Answer:
+
+XPath: //*[@class='btn-primary']
+
+CSS: .btn-primary
+
+7. How to locate elements by multiple attributes?
+
+Answer:
+
+XPath: //input[@type='text' and @name='username']
+
+CSS: input[type='text'][name='username']
+
+8. How to find an element using partial text or attribute?
+
+Answer:
+
+XPath: //a[contains(text(), 'Learn')]
+
+XPath: //button[contains(@class, 'submit-btn')]
+
+CSS doesn’t support contains() directly.
+
+9. What is the difference between text() and . in XPath?
+
+Answer:
+
+text() matches the text node only
+
+. represents the current node and can also be used for text comparison
+
+Example:
+
+xpath
+CopyEdit//button[text()='Login']
+10. How do you find elements using starts-with and ends-with?
+
+Answer:
+
+XPath: //input[starts-with(@id, 'user')]
+
+CSS: input[id^='user'] (starts-with)
+
+CSS: input[id$='name'] (ends-with)
+
+11. How do you select nth element using XPath and CSS?
+
+Answer:
+
+XPath: (//div[@class='item'])[3]
+
+CSS: div.item:nth-of-type(3)
+
+12. How to select the last element in a list?
+
+Answer:
+
+XPath: (//li)[last()]
+
+CSS: li:last-of-type
+
+13. How do you find sibling elements?
+
+Answer:
+
+XPath: //label[text()='Email']/following-sibling::input
+
+CSS does not support sibling traversal by label content. But:
+
+css
+CopyEditlabel + input
+14. What is the difference between child and descendant in XPath?
+
+Answer:
+
+/ (child) – Direct child
+
+// (descendant) – Any level of child
+
+15. How do you use axes in XPath?
+
+Answer: Axes like parent::, preceding-sibling::, following:: help navigate the DOM.
+
+Example:
+
+xpath
+CopyEdit//input[@id='email']/parent::div
+16. How do you locate elements using inner text?
+
+Answer:
+
+XPath: //button[text()='Submit']
+
+CSS doesn't support direct inner text targeting.
+
+17. Can you use wildcards in XPath and CSS?
+
+Answer:
+Yes.
+
+XPath: //*[contains(@class, 'btn')]
+
+CSS: *[class*='btn']
+
+18. How to find elements with dynamic attributes?
+
+Answer:
+Use partial matches:
+
+xpath
+CopyEdit//input[contains(@id, 'user')]
+css
+CopyEditinput[id*='user']
+19. Which is faster: XPath or CSS Selectors?
+
+Answer:
+Generally, CSS Selectors are faster and more readable in most browsers and automation tools (like Cypress, Playwright). XPath is more powerful but slightly slower.
+
+20. What are best practices for writing stable locators?
+
+Answer:
+
+Avoid using absolute XPath
+
+Use data-* attributes if available
+
+Prefer CSS for simplicity
+
+Use XPath only when complex DOM traversal is required
+
+Understanding these XPath and CSS Selector concepts will not only help you clear interviews but also write better, more maintainable locators in real projects. Practice writing your own selectors on live web pages, and try to handle dynamic scenarios for mastery.
+

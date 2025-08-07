@@ -1,0 +1,114 @@
+package com.dezlearn.qa.xpath;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class XPath {
+
+	public static void main(String[] args) {
+		
+		/*
+		 * What is XPath? 
+		 * 	 
+		 * A query language which is used to find a node or set of nodes in XML/HTML document
+		 * 
+		 * 1. Relative XPath Using Node Attributes
+		 *     
+		 *    Syntax: //TagName[@Attribute Name="Attribute Value"]
+		 *
+		 * 2. Relative XPath Using Text
+		 *     
+		 *    Syntax: //TagName[text()="Text"]
+		 */
+		 
+		/*
+         * Dynamic Elements: Elements with dynamic property-values and/or text 
+		 * 
+		 * 1. Using 'and' Operator
+		 *    Syntax: 
+		 *    //TagName[@Att1='Value1' and @Att2='Value2']
+		 *    //TagName[@Att='Value' and Text()='Value']
+		 *   
+		 * 2. Using 'or' Operator
+		 * 	  Syntax: 
+		 *    //TagName[@Att1='Value1' or @Att2='Value2']
+		 *    //TagName[@Att='Value' or Text()='Value']
+		 * 
+		 * 3. Using 'contains'
+		 *    Syntax:
+		 *    //TagName[contains(@Att,'Partial Value')]
+		 *    //TagName[contains(text(),'Partial Value')]
+		 *    
+		 * 4. Using 'starts-with' 
+		 * 	  Syntax:
+		 *    //TagName[starts-with(@Att,'Starting Value')]
+		 *    //TagName[starts-with(text(),'Starting Value')]
+		 *    
+		 * 5. Hybrid
+		 * 	  Syntax:
+		 * 	  //TagName[contains(@Att1,'Partial Value') and starts-with(text(),'Starting Value')]  
+		 * 	  //TagName[@Att1='Value' or starts-with(@Att2,'Starting Value')]
+		 *    //*[@Att='Value']   
+		 */
+		 
+		/*
+		 * XPath Axes: Parent and Child Relation
+		 * 
+		 * 1. child: get all or specific child of the node
+		 *
+		 *    //Node1/child::*
+		 *    //TagName[@Attribute Name="Attribute Value"]/child::TagName
+		 *    //TagName[@Attribute Name="Attribute Value"]/child::TagName[index]
+		 * 
+		 * 2. parent: get all or specific parent of the node
+		 *
+		 *    //Node1/parent::*
+		 *    //TagName[@Attribute Name="Attribute Value"]/parent::TagName
+		 *
+		 * XPath Axes: Ancestor and Descendant Relationship (similary as child and parent)
+		 * 
+		 *    //Node1/ancestor::*
+		 *    //TagName[@Attribute Name="Attribute Value"]/ancestor::TagName[index]
+		 * 
+		 *    //Node1/descendant::*
+		 *    //TagName[@Attribute Name="Attribute Value"]/descendant::TagName[index]
+		 *
+		 * XPath Axes: Preceding and Following
+		 * 
+		 *    //Node1/preceding::*
+		 * 
+		 *    //Node1/preceding-sibling::*
+		 * 
+		 *    //Node1/following::*
+		 * 
+		 *    //Node1/following-sibling::*
+		 */
+		 
+		/*
+		 * Absolute vs relative xpath
+		 *
+		 * 1. Absolute XPath: Uses the complete path starting from root (/html) to desired element
+		 * 
+		 * 	  Syntax: /html/body/div[2]/div/...
+		 * 
+		 * 2. Combination of Relative and Absolute XPath
+		 * 
+		 * 	  Example: //span[@id='u123']/div[1]/a
+		 * 
+		 */
+		
+		System.setProperty("webdriver.chrome.driver", "/Users/mayurdeshmukh/Documents/Drivers/chromedriver");
+		
+		WebDriver driver = new ChromeDriver();
+		
+		driver.get("https://www.facebook.com");
+		
+		driver.findElement(By.xpath("//input[@aria-label='First name']")).sendKeys("DE");
+		
+		driver.findElement(By.xpath("//input[@aria-label='Last name']")).sendKeys("ZINNIA");
+		
+		driver.findElement(By.xpath("//input[@aria-label='Mobile number or email']")).sendKeys("dezinnia@dezlearn.com");
+
+	}
+}
